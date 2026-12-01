@@ -1,3 +1,4 @@
+#' Parse isolate (sleeve) date from ClinMicro report
 #' @details Reads a sleeve report file and returns a combined dataframe of parsed sleeve culture results.
 #' @export
 #' @param file Path to report text file.
