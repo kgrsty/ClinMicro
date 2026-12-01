@@ -1,6 +1,7 @@
+#' Organism block parser
 #' @details creates a tibble with one row per organism found in a culture report.
 #' @keywords internal
-#' @param block Character vector containing a single organism section.
+#' @param Character vector containing a single organism section.
 
 
 parse_org <- function(block) {
