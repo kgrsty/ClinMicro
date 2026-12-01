@@ -1,5 +1,6 @@
 #' @details Reads a report file and returns all parsed antibiotic susceptibility results across all cultures.
 #' @export
+#' @param file Path to report text or cleaned report.
 
 parse_abx <- function(file) {
 
