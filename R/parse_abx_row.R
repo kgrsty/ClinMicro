@@ -16,15 +16,15 @@ parse_abx_row <- function(x){
 
   if(grepl("%", x)) {
 
-# Extract MIC value
-  mic <- stringr::str_match(
+# Extract MIC or KB value
+  value <- stringr::str_match(
       x,
       "%([^ ]+)"
     )[,2]
 
   } else {
 
-    mic <- NA_character_
+    value <- NA_character_
 
   }
 
@@ -43,14 +43,27 @@ parse_abx_row <- function(x){
 
   interp <- gsub("^%", "", interp)
 
+  method <- ifelse(
+    grepl("mm$", value, ignore.case = TRUE),
+    "KB",
+    "MIC"
+  )
+
+  zone_mm <- ifelse(
+  grepl("mm$", value),
+  as.numeric(gsub("mm", "", value)),
+  NA_real_
+)
+
 # Return parsed antibiotic result
   tibble::tibble(
     antibiotic = drug,
-    mic_value = mic,
-    interpretation = interp
+    result_value = value,
+    zone_mm = zone_mm,
+    interpretation = interp, 
+    method = method
   
   )
 } 
-
 
 
