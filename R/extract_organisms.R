@@ -1,6 +1,6 @@
-#' Extracts and returns the unique organism names from a culture report section by locating lines containing "Organism:", pulling the text between "Organism:" and "Panel:", trimming whitespace, and removing any missing or empty values.
 #' @keywords internal
-#' @param Detailed Listing DAT file
+#' @details
+#' Extracts and returns the unique organism names from a culture report section by locating lines containing "Organism:", pulling the text between "Organism:" and "Panel:", trimming whitespace, and removing any missing or empty values.
 
 
 extract_organisms <- function(org_block) {
