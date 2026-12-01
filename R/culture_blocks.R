@@ -1,3 +1,4 @@
+#' Culture block parser
 #' @details Extracts culture-level metadata (name, accession, procedure, source, collect_date, mrn) from a report block.
 #' @export
 #' @param block Character vector containing a culture report block.
