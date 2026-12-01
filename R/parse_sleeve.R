@@ -1,5 +1,6 @@
 #' @details Reads a sleeve report file and returns a combined dataframe of parsed sleeve culture results.
 #' @export
+#' @param file Path to report text file.
 
 parse_sleeve <- function(file) {
 
