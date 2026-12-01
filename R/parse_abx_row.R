@@ -49,17 +49,12 @@ parse_abx_row <- function(x){
     "MIC"
   )
 
-  zone_mm <- ifelse(
-  grepl("mm$", value),
-  as.numeric(gsub("mm", "", value)),
-  NA_real_
-)
+
 
 # Return parsed antibiotic result
   tibble::tibble(
     antibiotic = drug,
     result_value = value,
-    zone_mm = zone_mm,
     interpretation = interp, 
     method = method
   
