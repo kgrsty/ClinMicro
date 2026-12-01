@@ -12,10 +12,4 @@ Expected Input: Input files should be detailed line listing clinical microbiolog
 
 Main Functions: Function Description: parse_culture() Extract culture-level metadata for each culture report. parse_organisms() Extract organisms identified within each culture. parse_abx() Extract antimicrobial susceptibility testing results. parse_sleeve() Parse sleeve culture reports and associated dates.
 
-Example: Organisms R orgs <- parse_organisms( "Microbiology_Detailed_Line_Listing.txt" ) head(orgs)
-
-Expected output: Accession Patient_name Organism 26-289-08389 Smith, John Staphylococcus aureus 26-289-08389 Smith, John Candida albicans
-
-Example: Antibiotic Susceptibilities R abx <- parse_abx( "Microbiology_Detailed_Line_Listing.txt" ) head(abx)   Expected output: Accession Organism Antibiotic MIC Interpretation 26-289-08389 Staphylococcus aureus Oxacillin ≤0.25 S 26-289-08389 Staphylococcus aureus Vancomycin 1 S
-
 Status: Current version: 0.0.0.9000 Under active development. Function names and outputs may change as additional microbiology report formats are supported.
