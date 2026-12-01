@@ -1,3 +1,4 @@
+#' Organism parser
 #' @keywords internal
 #' @details
 #' Extracts and returns the unique organism names from a culture report section by locating lines containing "Organism:", pulling the text between "Organism:" and "Panel:", trimming whitespace, and removing any missing or empty values.
