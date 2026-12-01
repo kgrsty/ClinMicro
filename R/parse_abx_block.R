@@ -21,7 +21,9 @@ parse_abx_block <- function(org_block,
     rows,
     parse_abx_row
   )
-
+  
+library(magrittr)
+  
   abx_df %>%
     dplyr::mutate(
       Accession = Accession,
@@ -30,8 +32,6 @@ parse_abx_block <- function(org_block,
       .before = 1
     )
 }
-
-
 
 
 
