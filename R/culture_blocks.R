@@ -1,6 +1,6 @@
-#' Extracts culture-level metadata such as accession number and patient name from a report block.
+#' @details Extracts culture-level metadata (name, accession, procedure, source, collect_date, mrn) from a report block.
 #' @export
-#' @return dataframe with name, accession, procedure, source, collect_date
+
 
 get_culture_info <- function(block){
 
