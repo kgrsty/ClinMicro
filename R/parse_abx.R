@@ -1,3 +1,4 @@
+#' Antibiotic Blocks Parser
 #' @details Reads a report file and returns all parsed antibiotic susceptibility results across all cultures.
 #' @export
 #' @param file Path to report text or cleaned report.
