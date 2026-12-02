@@ -1,0 +1,60 @@
+#R package to generate specimen and isolate lists for REM project using Cerner detailed line listing
+
+#load package and libs
+pak::pak("kgrsty/ClinMicro")
+library(ClinMicro)
+
+#generate results dataframe containing list of 3 dataframes- cultures (specimen collection), sleeve dates (isolate collection) and organisms
+results<- parse_clin_microbiology( "U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
+
+#Specimen Collection List
+#accession, name, mrn, source, procdure, collect_date
+cultures_df <- results$cultures
+
+#Sleeve Date
+#returns accession, mrn, date of isolate sleeve 
+sleeve_df <- results$sleeves
+# Extract sleeve collection date/time and convert to sleeve date
+# Sleeve placement date is defined as one day prior to extracted date
+sleeve_df <- dplyr::mutate(
+  sleeve_df, Sleeve_date = lubridate::as_date(lubridate::mdy_hm(Sleeve_date)) - lubridate::days(1))
+
+
+#returns accession, mrn, organism(s), one row per org
+organisms_df <- results$organisms
+
+#merge specimen and isolate lists by MRN
+spec_iso <- merge(cultures_df, organisms_df, by = "MRN") 
+spec_iso2 <- merge(spec_iso, sleeve_df, by = "MRN")
+spec_iso2 <- dplyr::select(spec_iso2, -Accession.x)
+
+spec_iso2<- spec_iso2[
+c("Patient_name", "Accession", "MRN", "Source", "Procedure", "Collect_Date", "Organism", "Sleeve_date" )]
+
+
+# arrange collect_date from earliest to latest
+final_df <- dplyr::arrange(spec_iso2, Collect_Date)
+
+#auto-generate ext. participant id numbers
+final_df <- final_df %>%
+  dplyr::mutate(
+    external_participant_id = paste0(
+      "REM_",
+      sprintf("%03d", seq_len(nrow(final_df)))
+    ),
+    .before = 1
+  )
+
+
+#patients with multiple organisms spread across columns (org1, org2, org3, etc)
+org_columns <- org_cols("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
+
+#merge org_cols with  isolate list
+iso_orgs <- merge(sleeve_df, org_columns, by = "MRN")
+
+
+#returns accession, name, organism, antibiotic, MIC value and interpretation
+#if abx block contains a page break, subsequent organisms convert to NAs
+abx_df <- parse_abx("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
+#write excel file to collection list folder
+writexl::write_xlsx(abx_df, "U:/Coding Stuff/REM/detailed_listing/Collection_Lists/AbxOrgs_List.xlsx")
