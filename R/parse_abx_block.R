@@ -38,9 +38,26 @@ if (any(grepl("E Test Dilution", org_block)))
 if (any(grepl("CARBA 5 Result", org_block)))
   abx_df$method <- "CARBA"
 
+   #add KB-CHECK
+if (any(grepl("KB-Check", org_block)))
+  abx_df$method <- "KB-Check"
+
+   #add MIC #2
+if (any(grepl("MIC#2", org_block)))
+  abx_df$method <- "MIC#2"
+  
+     #add ETEST #2
+if (any(grepl("ETEST#2", org_block)))
+  abx_df$method <- "ETEST#2"
+
+       #add KB#2
+if (any(grepl("KB#2", org_block)))
+  abx_df$method <- "KB#2"
+  
   #add panel
 panel <- get_panel(org_block)
 abx_df$panel <- panel
+
 
  
 library(magrittr)
