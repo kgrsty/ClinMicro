@@ -25,13 +25,12 @@ cultures_df <- results$cultures
 organisms_df <- results$organisms
 
 #merge specimen and isolate lists by MRN
-spec_iso <- merge(cultures_df, organisms_df, by = "MRN") 
-spec_iso2 <- merge(spec_iso, sleeve_df, by = "MRN")
-spec_iso2 <- dplyr::select(spec_iso2, -Accession.x)
+spec_iso <- dplyr::left_join(cultures_df, organisms_df, by = c("MRN", "Accession"))
+spec_iso2 <- dplyr::left_join(spec_iso, sleeve_df, by = c("MRN", "Accession"))
 
+#reorder columns
 spec_iso2<- spec_iso2[
 c("Patient_name", "Accession", "MRN", "Source", "Procedure", "Collect_Date", "Organism", "Sleeve_date" )]
-
 
 # arrange collect_date from earliest to latest
 final_df <- dplyr::arrange(spec_iso2, Collect_Date)
