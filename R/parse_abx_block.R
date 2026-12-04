@@ -31,6 +31,9 @@ parse_abx_block <- function(org_block,
 if (any(grepl("E Test Dilution", org_block)))
   abx_df$method <- "E Test"
 
+   if (any(grepl("E-test Dilution for ET-check", org_block)))
+  abx_df$method <- "ET-check"
+
   #add CARBA 5
 if (any(grepl("CARBA 5 Result", org_block)))
   abx_df$method <- "CARBA"
