@@ -1,11 +1,11 @@
 
-#R package to generate raw specimen and isolate collection lists for REM project using clinical microbiology report- detailed line listing
+#R package to generate raw specimen and isolate collection lists for REM biobanking using clinical microbiology report- detailed line listing
 
 #install and load package
 pak::pak("kgrsty/ClinMicro")
 library(ClinMicro)
 
-#generate results dataframe containing list of 3 dataframes- cultures (specimen collection), sleeve dates (isolate collection) and organisms
+#generate results dataframe containing list of 3 dataframes- cultures (raw specimen collection), sleeve dates (isolate collection from blood plates) and organisms(from micro report)
 results<- parse_clin_microbiology( "file path to report")
 
 
@@ -55,7 +55,7 @@ org_columns <- org_cols("file path  to report")
 iso_orgs <- merge(sleeve_df, org_columns, by = "MRN")
 
 
-#returns accession, name, organism, antibiotic, MIC/KB value and interpretation
+#returns accession, name, organism, antibiotic, MIC/KB value and interpretation (will have to add other tests as they appear)
 #if abx block contains a page break, subsequent organisms convert to NAs
 abx_df <- parse_abx("file path to report")
 
