@@ -2,6 +2,10 @@
 #' @keywords internal
 
 
+#' Extracts all susceptibility results for one organism and returns them in a tidy format.
+#' @keywords internal
+
+
 parse_abx_block <- function(org_block,
                             Accession,
                             Patient_name) {
@@ -17,16 +21,25 @@ parse_abx_block <- function(org_block,
     )
   ]
 
+
   abx_df <- purrr::map_dfr(
     rows,
     parse_abx_row
   )
 
-is_etest <- any(grepl("E Test Dilution", org_block))
-
-if (is_etest)
+  #add ETEST
+if (any(grepl("E Test Dilution", org_block)))
   abx_df$method <- "E Test"
 
+  #add CARBA 5
+if (any(grepl("CARBA 5 Result", org_block)))
+  abx_df$method <- "CARBA"
+
+  #add panel
+panel <- get_panel(org_block)
+abx_df$panel <- panel
+
+ 
 library(magrittr)
   
   abx_df %>%
@@ -37,7 +50,3 @@ library(magrittr)
       .before = 1
     )
 }
-
-
-
-
