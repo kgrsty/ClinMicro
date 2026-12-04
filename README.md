@@ -6,7 +6,9 @@ Culture-level metadata: -Organisms identified in each culture -Antibiotic suscep
 
 Features: -Parses multi-page microbiology reports -Handles multiple cultures within a single report -Extracts organism-level results -Extracts antibiotic susceptibility (MIC/SIR) data -Preserves accession and patient identifiers -Returns tidy data frames suitable for downstream analysis
 
-Installation: remotes::install_github("kgrsty/ClinMicro")
+Installation: pak::pak("kgrsty/ClinMicro")
+library(ClinMicro)
+
 
 Expected Input: Input files should be detailed line listing clinical microbiology reports exported as plain text (.txt).
 
