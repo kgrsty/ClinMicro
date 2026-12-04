@@ -1,12 +1,12 @@
 
 #R package to generate specimen and isolate lists for REM project using Cerner detailed line listing
 
-#load package and libs
+#install and load package
 pak::pak("kgrsty/ClinMicro")
 library(ClinMicro)
 
 #generate results dataframe containing list of 3 dataframes- cultures (specimen collection), sleeve dates (isolate collection) and organisms
-results<- parse_clin_microbiology( "U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
+results<- parse_clin_microbiology( "file path to report")
 
 
 #Isolate Collection(Sleeve Date)
@@ -46,8 +46,10 @@ final_df <- dplyr::mutate(
   .before = 1
 )
 
+
+#Extra functions
 #patients with multiple organisms spread across columns (org1, org2, org3, etc)
-org_columns <- org_cols("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
+org_columns <- org_cols("file path  to report")
 
 #merge org_cols with  isolate list
 iso_orgs <- merge(sleeve_df, org_columns, by = "MRN")
@@ -55,6 +57,5 @@ iso_orgs <- merge(sleeve_df, org_columns, by = "MRN")
 
 #returns accession, name, organism, antibiotic, MIC/KB value and interpretation
 #if abx block contains a page break, subsequent organisms convert to NAs
-abx_df <- parse_abx("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
-#write excel file to collection list folder
-writexl::write_xlsx(abx_df, "U:/Coding Stuff/REM/detailed_listing/Collection_Lists/AbxOrgs_List.xlsx")
+abx_df <- parse_abx("file path to report")
+
