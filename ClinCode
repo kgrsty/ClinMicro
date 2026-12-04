@@ -1,5 +1,5 @@
 
-#R package to generate specimen and isolate lists for REM project using Cerner detailed line listing
+#R package to generate raw specimen and isolate collection lists for REM project using clinical microbiology report- detailed line listing
 
 #install and load package
 pak::pak("kgrsty/ClinMicro")
