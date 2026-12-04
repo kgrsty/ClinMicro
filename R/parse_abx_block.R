@@ -21,7 +21,12 @@ parse_abx_block <- function(org_block,
     rows,
     parse_abx_row
   )
-  
+
+is_etest <- any(grepl("E Test Dilution", org_block))
+
+if (is_etest)
+  abx_df$method <- "E Test"
+
 library(magrittr)
   
   abx_df %>%
@@ -32,6 +37,7 @@ library(magrittr)
       .before = 1
     )
 }
+
 
 
 
