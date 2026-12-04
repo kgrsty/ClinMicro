@@ -37,15 +37,14 @@ c("Patient_name", "Accession", "MRN", "Source", "Procedure", "Collect_Date", "Or
 final_df <- dplyr::arrange(spec_iso2, Collect_Date)
 
 #auto-generate ext. participant id numbers
-final_df <- final_df %>%
-  dplyr::mutate(
-    external_participant_id = paste0(
-      "REM_",
-      sprintf("%03d", seq_len(nrow(final_df)))
-    ),
-    .before = 1
-  )
-
+final_df <- dplyr::mutate(
+  final_df,
+  external_participant_id = paste0(
+    "REM_",
+    sprintf("%03d", seq_len(nrow(final_df)))
+  ),
+  .before = 1
+)
 
 #patients with multiple organisms spread across columns (org1, org2, org3, etc)
 org_columns <- org_cols("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
