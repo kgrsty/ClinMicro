@@ -1,3 +1,4 @@
+
 #R package to generate specimen and isolate lists for REM project using Cerner detailed line listing
 
 #load package and libs
@@ -7,11 +8,8 @@ library(ClinMicro)
 #generate results dataframe containing list of 3 dataframes- cultures (specimen collection), sleeve dates (isolate collection) and organisms
 results<- parse_clin_microbiology( "U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
 
-#Specimen Collection List
-#accession, name, mrn, source, procdure, collect_date
-cultures_df <- results$cultures
 
-#Sleeve Date
+#Isolate Collection(Sleeve Date)
 #returns accession, mrn, date of isolate sleeve 
 sleeve_df <- results$sleeves
 # Extract sleeve collection date/time and convert to sleeve date
@@ -20,6 +18,9 @@ sleeve_df <- dplyr::mutate(
   sleeve_df, Sleeve_date = lubridate::as_date(lubridate::mdy_hm(Sleeve_date)) - lubridate::days(1))
 
 
+#Specimen Collection
+#accession, name, mrn, source, procdure, collect_date
+cultures_df <- results$cultures
 #returns accession, mrn, organism(s), one row per org
 organisms_df <- results$organisms
 
@@ -53,7 +54,7 @@ org_columns <- org_cols("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026
 iso_orgs <- merge(sleeve_df, org_columns, by = "MRN")
 
 
-#returns accession, name, organism, antibiotic, MIC value and interpretation
+#returns accession, name, organism, antibiotic, MIC/KB value and interpretation
 #if abx block contains a page break, subsequent organisms convert to NAs
 abx_df <- parse_abx("U:/Coding Stuff/REM/detailed_listing/preview_10_13_2026_15_58_00.tmp.DAT")
 #write excel file to collection list folder
