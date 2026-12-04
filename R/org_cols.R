@@ -1,5 +1,5 @@
 #' Defines the standard column structure used for organism-level output tables.
-#' @keywords internal
+#' @export
 
 org_cols <- function(file) {
 
