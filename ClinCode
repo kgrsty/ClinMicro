@@ -51,8 +51,7 @@ final_df <- dplyr::mutate(
 org_columns <- org_cols("file path  to report")
 
 #merge org_cols with  isolate list
-iso_orgs <- merge(sleeve_df, org_columns, by = "MRN")
-
+iso_orgs <- dplyr::left_join(sleeve_df, org_columns, by = c("MRN", "Accession"))
 
 #returns accession, name, organism, antibiotic, MIC/KB value and interpretation (will have to add other tests as they appear)
 #if abx block contains a page break, subsequent organisms convert to NAs
