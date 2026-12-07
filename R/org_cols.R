@@ -1,5 +1,8 @@
+#' Organism Columns
+#' @details Reads a report file and returns muliple organisms in their own columns
 #' Defines the standard column structure used for organism-level output tables.
 #' @export
+#' @param file Path to report text or cleaned report.
 
 org_cols <- function(file) {
 
