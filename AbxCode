@@ -1,0 +1,9 @@
+#Extra functions for REM- Antibiotics, susceptibility testing, interpretation, etc.
+
+#install and load package
+pak::pak("kgrsty/ClinMicro")
+library(ClinMicro)
+
+#returns accession, name, organism, antibiotic, MIC/KB value and interpretation (will have to add other tests as they appear)
+#if abx block contains a page break, subsequent organisms convert to NAs
+abx_df <- parse_abx("file path to report")
