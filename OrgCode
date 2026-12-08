@@ -1,0 +1,7 @@
+#Extra function for REM- #patients with multiple organisms spread across columns (org1, org2, org3, etc)
+
+#install and load package
+pak::pak("kgrsty/ClinMicro")
+library(ClinMicro)
+
+org_columns <- org_cols("file path  to report")
