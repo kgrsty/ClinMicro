@@ -16,6 +16,8 @@
 get_method <- function(org_block) {
 
   method_patterns <- c(
+    "MIC"                          = "MIC",
+    "KB"                           = "KB",
     "E Test Dilution"              = "ETEST",
     "E-test Dilution for ET-check" = "ET-check",
     "CARBA 5 Result"               = "CARBA",
