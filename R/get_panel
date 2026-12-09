@@ -1,5 +1,12 @@
-#' Extracts the panel name from organism section.
-#' @keywords internal
+#' Extracts the panel name from an organism section.
+#'
+#' @param org_block Character vector containing one organism section
+#'   from a microbiology report.
+#'
+#' @return Character string containing the panel name, or `NA`
+#'   if no panel is found.
+#'
+#' @export
 
 get_panel <- function(org_block) {
   stringr::str_match(
