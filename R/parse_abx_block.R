@@ -24,7 +24,7 @@ parse_abx_block <- function(org_block,
   )
 
  abx_df$method <- get_method(org_block)
-  abx_df$panel = get_panel(org_block),
+  abx_df$panel <- get_panel(org_block),
 
 dplyr::mutate(
   abx_df,
