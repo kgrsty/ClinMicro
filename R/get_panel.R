@@ -6,7 +6,7 @@
 #' @return Character string containing the panel name, or `NA`
 #'   if no panel is found.
 #'
-#' @export
+#' @keywords internal
 
 get_panel <- function(org_block) {
   stringr::str_match(

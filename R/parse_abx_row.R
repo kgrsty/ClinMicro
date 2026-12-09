@@ -1,7 +1,6 @@
 #' Parses a single antibiotic susceptibility result row into its component fields (e.g., antibiotic, MIC, interpretation).
 #' @keywords internal
 
-
 parse_abx_row <- function(x){
 
 # Convert escaped inequality signs into readable values
@@ -43,19 +42,12 @@ parse_abx_row <- function(x){
 
   interp <- gsub("^%", "", interp)
 
-  method <- ifelse(
-    grepl("mm$", value, ignore.case = TRUE),
-    "KB",
-    "MIC"
-  )
-
 
 # Return parsed antibiotic result
   tibble::tibble(
     antibiotic = drug,
     result_value = value,
-    interpretation = interp, 
-    method = method
+    interpretation = interp
   
   )
 } 
