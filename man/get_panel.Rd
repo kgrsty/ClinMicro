@@ -2,11 +2,18 @@
 % Please edit documentation in R/get_panel.R
 \name{get_panel}
 \alias{get_panel}
-\title{Extracts the panel name from organism section.}
+\title{Extracts the panel name from an organism section.}
 \usage{
 get_panel(org_block)
 }
-\description{
-Extracts the panel name from organism section.
+\arguments{
+\item{org_block}{Character vector containing one organism section
+from a microbiology report.}
 }
-\keyword{internal}
+\value{
+Character string containing the panel name, or \code{NA}
+if no panel is found.
+}
+\description{
+Extracts the panel name from an organism section.
+}

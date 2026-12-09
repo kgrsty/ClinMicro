@@ -2,11 +2,11 @@
 % Please edit documentation in R/parse_abx_block.R
 \name{parse_abx_block}
 \alias{parse_abx_block}
-\title{Extracts all susceptibility results for one organism and returns them in a tidy format.}
+\title{Extracts all susceptibility results for one organism and returns one organism per row for each patient.}
 \usage{
 parse_abx_block(org_block, Accession, Patient_name)
 }
 \description{
-Extracts all susceptibility results for one organism and returns them in a tidy format.
+Extracts all susceptibility results for one organism and returns one organism per row for each patient.
 }
 \keyword{internal}
