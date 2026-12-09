@@ -1,11 +1,6 @@
 #' Extracts all susceptibility results for one organism and returns them in a tidy format.
 #' @keywords internal
 
-
-#' Extracts all susceptibility results for one organism and returns them in a tidy format.
-#' @keywords internal
-
-
 parse_abx_block <- function(org_block,
                             Accession,
                             Patient_name) {
