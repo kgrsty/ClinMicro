@@ -1,3 +1,18 @@
+#' Extracts susceptibility method from an organism block.
+#'
+#' Searches an organism section for known susceptibility testing
+#' methods (e.g. ETEST, CARBA, KB-Check) and returns the method
+#' name used in the report.
+#'
+#' @param org_block Character vector containing one organism section
+#'   from a microbiology report.
+#'
+#' @return A character string containing the detected method, or
+#'   `NA_character_` if no recognized method is found.
+#'
+#' @keywords internal
+
+
 get_method <- function(org_block) {
 
   method_patterns <- c(

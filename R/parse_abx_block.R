@@ -1,4 +1,4 @@
-#' Extracts all susceptibility results for one organism and returns them in a tidy format.
+#' Extracts all susceptibility results for one organism and returns one organism per row for each patient.
 #' @keywords internal
 
 
