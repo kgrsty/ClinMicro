@@ -19,7 +19,4 @@ Imports:
     dplyr,
     purrr,
     stringr,
-    tibble,
-    tidyr,
-    lubridate,
-    writexl
+    tibble
