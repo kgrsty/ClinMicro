@@ -10,7 +10,7 @@
 #' @return A character string containing the detected method, or
 #'   `NA_character_` if no recognized method is found.
 #'
-#' @keywords internal
+#' @export
 
 
 get_method <- function(org_block) {
