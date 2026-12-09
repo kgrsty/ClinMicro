@@ -14,3 +14,4 @@ get_panel <- function(org_block) {
     "Panel:\\s*([^ ]+)"
   )[,2]
 }
+
