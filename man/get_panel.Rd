@@ -17,3 +17,4 @@ if no panel is found.
 \description{
 Extracts the panel name from an organism section.
 }
+\keyword{internal}
