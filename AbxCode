@@ -1,7 +1,7 @@
 #Extra functions for REM- Antibiotics, susceptibility testing, interpretation, etc.
 
 #install and load package
-pak::pak("kgrsty/ClinMicro")
+pak::pak("kgrsty/ClinMicro@master")
 library(ClinMicro)
 
 #returns accession, name, organism, antibiotic, MIC/KB value and interpretation (will have to add other tests as they appear)
