@@ -1,12 +1,11 @@
+#R package to generate specimen and isolate lists for REM project using Cerner detailed line listing
 
-#R package to generate raw specimen and isolate collection lists for REM biobanking using clinical microbiology report- detailed line listing
-
-#install and load package
-pak::pak("kgrsty/ClinMicro")
+#install, load package
+pak::pak("kgrsty/ClinMicro@master")
 library(ClinMicro)
 
-#generate results dataframe containing list of 3 dataframes- cultures (raw specimen collection), sleeve dates (isolate collection from blood plates) and organisms(from micro report)
-results<- parse_clin_microbiology( "file path to report")
+#generate results dataframe containing list of 3 dataframes- cultures (specimen collection), sleeve dates (isolate collection) and organisms
+results<- parse_clin_microbiology( "U:/Coding Stuff/REM/detailed_listing/preview_10_15_2026_15_25_26.tmp.DAT")
 
 
 #Isolate Collection(Sleeve Date)
@@ -28,9 +27,10 @@ organisms_df <- results$organisms
 spec_iso <- dplyr::left_join(cultures_df, organisms_df, by = c("MRN", "Accession"))
 spec_iso2 <- dplyr::left_join(spec_iso, sleeve_df, by = c("MRN", "Accession"))
 
-#reorder columns
+
 spec_iso2<- spec_iso2[
 c("Patient_name", "Accession", "MRN", "Source", "Procedure", "Collect_Date", "Organism", "Sleeve_date" )]
+
 
 # arrange collect_date from earliest to latest
 final_df <- dplyr::arrange(spec_iso2, Collect_Date)
