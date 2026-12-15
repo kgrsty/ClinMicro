@@ -5,7 +5,7 @@ pak::pak("kgrsty/ClinMicro@master")
 library(ClinMicro)
 
 #generate results dataframe containing list of 3 dataframes- cultures (specimen collection), sleeve dates (isolate collection) and organisms
-results<- parse_clin_microbiology( "U:/Coding Stuff/REM/detailed_listing/preview_10_15_2026_15_25_26.tmp.DAT")
+results<- parse_clin_microbiology( "file path to report")
 
 
 #Isolate Collection(Sleeve Date)
@@ -45,5 +45,5 @@ final_df <- dplyr::mutate(
   .before = 1
 )
 
-#write xlsx
-writexl::write_xlsx(final_df, "~/Box/REM Biobank/Collection Lists/REM_dateofcollection")
+#write xlsx to REM data entry
+writexl::write_xlsx(final_df, "~/Box/REM Biobank/REM_data_entry.xlsx")
