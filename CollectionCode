@@ -46,7 +46,7 @@ final_df <- dplyr::mutate(
 )
 
 #write xlsx
-writexl::write_xlsx(final_df, "file path to Box")
+writexl::write_xlsx(final_df, "~/Box/REM Biobank/Collection Lists/REM_dateofcollection")
 
 
 
