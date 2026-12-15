@@ -29,7 +29,7 @@ spec_iso2 <- dplyr::left_join(spec_iso, sleeve_df, by = c("MRN", "Accession"))
 
 
 spec_iso2<- spec_iso2[
-c("Patient_name", "Accession", "MRN", "Source", "Procedure", "Collect_Date", "Organism", "Sleeve_date" )]
+c("Patient_name", "MRN", "Source", "Accession", "Procedure", "Collect_Date", "Organism", "Sleeve_date" )]
 
 
 # arrange collect_date from earliest to latest
@@ -45,7 +45,8 @@ final_df <- dplyr::mutate(
   .before = 1
 )
 
-
+#write xlsx
+writexl::write_xlsx(final_df, "file path to Box")
 
 
 
