@@ -45,5 +45,8 @@ final_df <- dplyr::mutate(
   .before = 1
 )
 
-#write xlsx to REM data entry
+#write xlsx to REM Collection List Folder
+writexl::write_xlsx(final_df, "U:/Coding Stuff/REM/Collection_Lists/REM_12142026.xlsx")
+
+#write xlsx to REM data entry Folder
 writexl::write_xlsx(final_df, "~/Box/REM Biobank/REM_data_entry.xlsx")
